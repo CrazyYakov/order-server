@@ -23,7 +23,6 @@ class AuthorizationRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                'exists:users,email',
             ],
             'password' => [
                 'required',

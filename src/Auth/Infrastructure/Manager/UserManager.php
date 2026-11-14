@@ -6,6 +6,7 @@ namespace Marketplace\Auth\Infrastructure\Manager;
 
 use Marketplace\Auth\Core\Application\Factories\UserFactory;
 use Marketplace\Auth\Core\Domain\Entities\User;
+use Marketplace\Auth\Core\Domain\Values\Objects\Email;
 use Marketplace\Auth\Core\Ports\UserMangerContract;
 
 class UserManager implements UserMangerContract
@@ -21,10 +22,10 @@ class UserManager implements UserMangerContract
         return $model->createToken('token')->plainTextToken;
     }
 
-    public function createUser(string $email, string $name, string $password): User
+    public function createUser(Email $email, string $name, string $password): User
     {
         $model = new \App\Models\User();
-        $model->email = $email;
+        $model->email = (string) $email;
         $model->password = $password;
         $model->name = $name;
         $model->save();

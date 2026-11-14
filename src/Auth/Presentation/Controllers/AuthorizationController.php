@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Marketplace\Auth\Presentation\Controllers;
 
 use Illuminate\Contracts\Support\Responsable;
+use Marketplace\Auth\Core\Application\Actions\AuthorizationAction;
 use Marketplace\Auth\Core\Application\Actions\CreateUserTokenAction;
-use Marketplace\Auth\Core\Ports\UserRepositoryContract;
+use Marketplace\Auth\Core\Application\Exceptions\FailAuthorizationException;
 use Marketplace\Auth\Presentation\Requests\AuthorizationRequest;
 use Marketplace\Auth\Presentation\Response\SuccessResponse;
 use Marketplace\Auth\Presentation\Response\UnauthorizedResponse;
@@ -17,9 +18,10 @@ use OpenApi\Attributes as OA;
 readonly class AuthorizationController
 {
     public function __construct(
-        private UserRepositoryContract $userRepository,
+        private AuthorizationAction $authorizationAction,
         private CreateUserTokenAction $createUserTokenAction,
-    ) {}
+    ) {
+    }
 
     #[OA\Post(
         path: '/api/auth/authorization',
@@ -70,14 +72,14 @@ readonly class AuthorizationController
     )]
     public function __invoke(AuthorizationRequest $request): Responsable
     {
-        $user = $this->userRepository->getByEmail($request->email);
+        try {
+            $user = $this->authorizationAction->execute($request->email, $request->password);
 
-        if ($user === null || ! $user->checkPassword($request->password)) {
+            return new SuccessResponse(
+                new UserView($user->id, $this->createUserTokenAction->run($user))
+            );
+        } catch (FailAuthorizationException $exception) {
             return new UnauthorizedResponse();
         }
-
-        return new SuccessResponse(
-            new UserView($user->id, $this->createUserTokenAction->run($user))
-        );
     }
 }
