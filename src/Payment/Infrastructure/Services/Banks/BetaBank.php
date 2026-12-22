@@ -18,7 +18,7 @@ class BetaBank implements PaymentMethodContract
             'order_id' => $orderId,
         ];
 
-        return url("/api/payment/pay/" . PaymentMethodEnum::BETA_BANK->value, [
+        return url()->query('/api/payment/generate/url/' . PaymentMethodEnum::BETA_BANK->value, [
             'token' => $this->payment->encodeToken($payload),
         ]);
     }

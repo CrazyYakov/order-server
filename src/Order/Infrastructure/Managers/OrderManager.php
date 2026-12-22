@@ -7,7 +7,6 @@ namespace Marketplace\Order\Infrastructure\Managers;
 use App\Models\Order as OrderModel;
 use App\Models\PaymentMethod;
 use DateTimeInterface;
-use Illuminate\Support\Facades\DB;
 use Marketplace\Order\Core\Domain\Values\Enums\OrderStatusEnum;
 use Marketplace\Order\Core\Domain\Values\List\OrderItemList;
 use Marketplace\Order\Core\Ports\OrderManagerContract;
@@ -16,17 +15,15 @@ class OrderManager implements OrderManagerContract
 {
     public function create(int $userId, int $paymentMethodId, OrderItemList $items): int
     {
-        return DB::transaction(function () use ($userId, $paymentMethodId, $items): int {
-            $order = new OrderModel();
-            $order->status = OrderStatusEnum::ON_PAYMENT;
-            $order->user_id = $userId;
-            $order->payment_method_id = $paymentMethodId;
-            $order->save();
+        $order = new OrderModel();
+        $order->status = OrderStatusEnum::ON_PAYMENT;
+        $order->user_id = $userId;
+        $order->payment_method_id = $paymentMethodId;
+        $order->save();
 
-            $this->syncOrderProducts($order, $items);
+        $this->syncOrderProducts($order, $items);
 
-            return (int) $order->getKey();
-        });
+        return (int) $order->getKey();
     }
 
     public function generateUrl(int $orderId): void

@@ -9,7 +9,7 @@ use Marketplace\Auth\Core\Application\Actions\AuthorizationAction;
 use Marketplace\Auth\Core\Application\Actions\CreateUserTokenAction;
 use Marketplace\Auth\Core\Application\Exceptions\FailAuthorizationException;
 use Marketplace\Auth\Presentation\Requests\AuthorizationRequest;
-use Marketplace\Auth\Presentation\Response\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use Marketplace\Auth\Presentation\Response\UnauthorizedResponse;
 use Marketplace\Auth\Presentation\View\UserView;
 use OpenApi\Attributes as OA;
@@ -20,8 +20,7 @@ readonly class AuthorizationController
     public function __construct(
         private AuthorizationAction $authorizationAction,
         private CreateUserTokenAction $createUserTokenAction,
-    ) {
-    }
+    ) {}
 
     #[OA\Post(
         path: '/api/auth/authorization',

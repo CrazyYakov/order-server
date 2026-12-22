@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Marketplace\Order\Core\Domain\Values\Enums\OrderStatusEnum;
 
 /**
- * @property string $url
+ * @property null|string $url
  * @property OrderStatusEnum $status
  * @property Collection<int, Product> $products
  * @property User $user

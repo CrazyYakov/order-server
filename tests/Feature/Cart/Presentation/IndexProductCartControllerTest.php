@@ -16,6 +16,8 @@ class IndexProductCartControllerTest extends TestCase
 
         $this->withToken($token)
             ->getJson('/api/carts')
-            ->assertOk();
+            ->assertOk()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('data', []);
     }
 }

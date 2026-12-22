@@ -10,11 +10,18 @@ use Marketplace\Cart\Core\Ports\ProductRepositoryContract;
 
 class ProductRepository implements ProductRepositoryContract
 {
-    public function getById(int $id): Product
+    public function getById(int $id): ?Product
     {
-        return transform(
-            ProductModel::findOrFail($id),
-            fn(ProductModel $product) => new Product($product->id, $product->price)
+        $model = ProductModel::query()->find($id);
+
+        if ($model === null) {
+            return null;
+        }
+
+        return new Product(
+            $model->id,
+            $model->price,
+            $model->count,
         );
     }
 }

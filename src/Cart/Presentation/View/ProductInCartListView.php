@@ -13,6 +13,7 @@ use Marketplace\Cart\Core\Domain\Entities\CartProduct;
  */
 class ProductInCartListView implements Arrayable
 {
+    /** @param iterable<CartProduct> $productInCartList */
     public function __construct(
         private iterable $productInCartList
     ) {}

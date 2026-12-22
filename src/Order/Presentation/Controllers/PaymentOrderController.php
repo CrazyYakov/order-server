@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Marketplace\Order\Presentation\Controllers;
 
 use Illuminate\Contracts\Support\Responsable;
+use Illuminate\Http\Request;
 use Marketplace\Order\Core\Application\Actions\PayOrderAction;
-use Marketplace\Order\Presentation\Response\SuccessResponse;
+use Marketplace\Order\Core\Application\Exceptions\OrderNotPayableException;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use OpenApi\Attributes as OA;
 
 #[OA\Tag(name: 'Order')]
@@ -55,6 +57,15 @@ class PaymentOrderController
                 ),
             ),
             new OA\Response(
+                response: 409,
+                description: 'Заказ нельзя оплатить в текущем статусе',
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: 'message', type: 'string', example: 'Order 1 cannot be paid'),
+                    ],
+                ),
+            ),
+            new OA\Response(
                 response: 401,
                 description: 'Не авторизован',
                 content: new OA\JsonContent(
@@ -65,9 +76,19 @@ class PaymentOrderController
             ),
         ],
     )]
-    public function __invoke(int $orderId): Responsable
+    public function __invoke(Request $request, int $id): Responsable
     {
-        $this->payOrderAction->run($orderId);
+        $user = $request->user();
+
+        if ($user === null) {
+            abort(401);
+        }
+
+        try {
+            $this->payOrderAction->run($id, $user->id);
+        } catch (OrderNotPayableException $exception) {
+            abort(409, $exception->getMessage());
+        }
 
         return new SuccessResponse();
     }

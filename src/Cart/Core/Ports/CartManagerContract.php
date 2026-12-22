@@ -9,7 +9,7 @@ use Marketplace\Cart\Core\Domain\Entities\Product;
 
 interface CartManagerContract
 {
-    public function storeProductInCart(Cart $cart, Product $product): void;
+    public function storeProductInCart(Cart $cart, Product $product, int $count = 1): void;
 
     public function removeProductInCart(Cart $cart, Product $product): void;
 

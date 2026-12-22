@@ -20,8 +20,7 @@ class AddUserAction
         private readonly UserMangerContract $userManger,
         private readonly DomainEventDispatcherContract $eventDispatcher,
         private readonly TransactionContract $transaction,
-    ) {
-    }
+    ) {}
 
     /**
      * @throws UserExistException

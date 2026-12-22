@@ -7,7 +7,7 @@ namespace Marketplace\Cart\Presentation\Controllers;
 use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Http\Request;
 use Marketplace\Cart\Core\Application\Actions\RemoveProductFromCartAction;
-use Marketplace\Cart\Presentation\Response\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use OpenApi\Attributes as OA;
 
 #[OA\Tag(name: 'Cart')]

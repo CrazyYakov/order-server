@@ -11,6 +11,7 @@ use Laravel\Scout\Searchable;
 
 /**
  * @property float $price
+ * @property int $count
  * @property null|ReservedProduct $reservedProduct
  * @property null|ProductInCart $productInCart
  */
@@ -22,5 +23,6 @@ class Product extends Model
 
     protected $casts = [
         'price' => 'float',
+        'count' => 'integer',
     ];
 }

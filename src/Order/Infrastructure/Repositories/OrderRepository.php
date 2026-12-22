@@ -16,9 +16,11 @@ use Marketplace\Order\Core\Ports\SorterContract;
 
 class OrderRepository implements OrderRepositoryContract
 {
-    public function get(FilterContract $filter, SorterContract $sorter): OrderList
+    public function get(FilterContract $filter, SorterContract $sorter, int $userId): OrderList
     {
-        $query = OrderModel::query();
+        $query = OrderModel::query()
+            ->with(['products', 'paymentMethod'])
+            ->where('user_id', $userId);
 
         $query = $filter->apply($query);
 
@@ -34,9 +36,11 @@ class OrderRepository implements OrderRepositoryContract
         return new OrderList($orders);
     }
 
-    public function getById(int $id): Order
+    public function getById(int $id, int $userId): Order
     {
         $model = OrderModel::query()
+            ->with(['products', 'paymentMethod'])
+            ->where('user_id', $userId)
             ->findOrFail($id);
 
         return $this->makeOrder($model);
@@ -45,6 +49,7 @@ class OrderRepository implements OrderRepositoryContract
     public function getLastOrder(int $userId): ?Order
     {
         $model = OrderModel::query()
+            ->with(['products', 'paymentMethod'])
             ->where('user_id', $userId)
             ->latest()
             ->first();
@@ -58,7 +63,7 @@ class OrderRepository implements OrderRepositoryContract
     protected function makeOrder(OrderModel $model): Order
     {
         /** @var Collection<int, ProductModel> $productModels */
-        $productModels = $model->products()->get();
+        $productModels = $model->products;
 
         $productList = new ProductList(
             $productModels

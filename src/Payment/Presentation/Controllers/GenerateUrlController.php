@@ -8,7 +8,7 @@ use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Http\Request;
 use Marketplace\Payment\Core\Application\Actions\GenerateUrlForPayedOrderAction;
 use Marketplace\Payment\Core\Domain\Values\Enums\PaymentMethodEnum;
-use Marketplace\Payment\Presentation\Responses\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use Marketplace\Payment\Presentation\View\UrlView;
 use OpenApi\Attributes as OA;
 
@@ -20,14 +20,14 @@ class GenerateUrlController
     ) {}
 
     #[OA\Get(
-        path: '/api/payment/payment/generate/url/{PaymentMethodEnum}',
+        path: '/api/payment/generate/url/{paymentMethod}',
         operationId: 'generatePaymentUrl',
         tags: ['Payment'],
         summary: 'Генерация ссылки для оплаты',
         description: 'Декодирует токен платежа, извлекает из него ID заказа и возвращает ссылку на подтверждение оплаты.',
         parameters: [
             new OA\Parameter(
-                name: 'PaymentMethodEnum',
+                name: 'paymentMethod',
                 description: 'Способ оплаты: alpha_bank или beta_bank',
                 in: 'path',
                 required: true,
@@ -56,9 +56,13 @@ class GenerateUrlController
     )]
     public function __invoke(Request $request, PaymentMethodEnum $paymentMethod): Responsable
     {
+        $validated = $request->validate([
+            'token' => ['required', 'string'],
+        ]);
+
         $url = $this->action->run(
             $paymentMethod,
-            $request->get('token')
+            (string) $validated['token']
         );
 
         return new SuccessResponse(

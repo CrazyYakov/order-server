@@ -20,7 +20,7 @@ class AlphaBank implements PaymentMethodContract
 
         $token = $this->payment->encodeToken($payload);
 
-        return url()->query("/api/payment/pay/" . PaymentMethodEnum::ALPHA_BANK->value, [
+        return url()->query('/api/payment/generate/url/' . PaymentMethodEnum::ALPHA_BANK->value, [
             'token' => $token,
         ]);
     }

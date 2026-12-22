@@ -147,6 +147,32 @@ class IndexOrderControllerTest extends TestCase
             ->assertJsonValidationErrors(['filter_status']);
     }
 
+    public function testReturnsOnlyCurrentUserOrders(): void
+    {
+        $user = $this->getRandomUser();
+        $other = $this->getRandomUser();
+
+        $ownOrder = $this->createOrder($user, OrderStatusEnum::ON_PAYMENT);
+        $this->createOrder($other, OrderStatusEnum::ON_PAYMENT);
+
+        $this->withToken($user->createToken('test_api')->plainTextToken)
+            ->getJson('/api/orders')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $ownOrder->getKey());
+    }
+
+    public function testWorksWithoutQueryParameters(): void
+    {
+        $user = $this->getRandomUser();
+        $this->createOrder($user, OrderStatusEnum::ON_PAYMENT);
+
+        $this->withToken($user->createToken('test_api')->plainTextToken)
+            ->getJson('/api/orders')
+            ->assertOk()
+            ->assertJsonPath('status', 'success');
+    }
+
     /**
      * @param list<array{0: Product, 1: int, 2: float}> $products
      */

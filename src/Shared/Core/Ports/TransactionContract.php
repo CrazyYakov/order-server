@@ -9,4 +9,15 @@ interface TransactionContract
     public function commit(): void;
 
     public function rollback(): void;
+
+    /**
+     * Выполняет callback внутри транзакции, откатывая её при исключении.
+     *
+     * @template T
+     *
+     * @param callable(): T $callback
+     *
+     * @return T
+     */
+    public function transactional(callable $callback): mixed;
 }

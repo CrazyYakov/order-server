@@ -25,4 +25,16 @@ class Transaction implements TransactionContract
     {
         $this->db->rollBack();
     }
+
+    /**
+     * @template T
+     *
+     * @param callable(): T $callback
+     *
+     * @return T
+     */
+    public function transactional(callable $callback): mixed
+    {
+        return $this->db->transaction(static fn(): mixed => $callback());
+    }
 }

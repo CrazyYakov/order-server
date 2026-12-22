@@ -6,6 +6,6 @@ use Marketplace\Cart\Core\Domain\Entities\CartProduct;
 use Traversable;
 
 /**
- * @implements Traversable<array-key, CartProduct>
+ * @extends Traversable<array-key, CartProduct>
  */
 interface ProductCollection extends Traversable {}

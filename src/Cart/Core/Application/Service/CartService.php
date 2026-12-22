@@ -5,18 +5,18 @@ declare(strict_types=1);
 namespace Marketplace\Cart\Core\Application\Service;
 
 use Marketplace\Cart\Core\Ports\CartManagerContract;
-use Marketplace\Cart\Core\Ports\TransactorContract;
+use Marketplace\Shared\Core\Ports\TransactionContract;
 
 class CartService
 {
     public function __construct(
         private CartManagerContract $cartManager,
-        private TransactorContract $transactor
+        private TransactionContract $transaction
     ) {}
 
     public function deleteOldCartAndCreateNew(int $userId): void
     {
-        $this->transactor->withTransaction(function () use ($userId) {
+        $this->transaction->transactional(function () use ($userId): void {
             $this->cartManager->deleteCart($userId);
 
             $this->cartManager->createNewCart($userId);

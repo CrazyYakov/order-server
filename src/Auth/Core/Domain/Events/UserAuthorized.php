@@ -8,6 +8,5 @@ class UserAuthorized implements DomainEventContract
 {
     public function __construct(
         public readonly int $userId,
-    ) {
-    }
+    ) {}
 }

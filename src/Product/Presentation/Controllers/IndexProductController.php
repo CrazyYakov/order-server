@@ -10,7 +10,7 @@ use Marketplace\Product\Core\Ports\ProductRepositoryContract;
 use Marketplace\Product\Infrastructure\Services\ProductSorter;
 use Marketplace\Product\Infrastructure\Services\ProductSorterEnum;
 use Marketplace\Product\Presentation\Requests\ProductFilterRequest;
-use Marketplace\Product\Presentation\Responses\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use Marketplace\Product\Presentation\View\ProductListView;
 use OpenApi\Attributes\Get;
 use OpenApi\Attributes\JsonContent;

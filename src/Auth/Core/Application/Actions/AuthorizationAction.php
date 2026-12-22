@@ -17,8 +17,7 @@ final class AuthorizationAction
         private UserRepositoryContract $userRepository,
         private readonly TransactionContract $transaction,
         private readonly DomainEventDispatcherContract $eventDispatcher,
-    ) {
-    }
+    ) {}
 
     public function execute(string $email, string $password): User
     {

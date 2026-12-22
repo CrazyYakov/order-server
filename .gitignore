@@ -30,3 +30,6 @@ yarn-error.log
 # apps
 storage/api-docs/api-docs.json
 storage/openapi.yaml
+
+# LLM
+KODA.md

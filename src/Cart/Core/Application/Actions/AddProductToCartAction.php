@@ -48,7 +48,7 @@ final readonly class AddProductToCartAction
                 throw new CartNotFoundException();
             }
 
-            $this->cartManager->storeProductInCart($cart, $product);
+            $this->cartManager->storeProductInCart($cart, $product, $count);
 
             $this->transaction->commit();
         } catch (Throwable $e) {

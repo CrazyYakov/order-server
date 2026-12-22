@@ -7,9 +7,9 @@ use Marketplace\Order\Core\Domain\Values\List\OrderList;
 
 interface OrderRepositoryContract
 {
-    public function get(FilterContract $filter, SorterContract $sorter): OrderList;
+    public function get(FilterContract $filter, SorterContract $sorter, int $userId): OrderList;
 
-    public function getById(int $id): Order;
+    public function getById(int $id, int $userId): Order;
 
     public function getLastOrder(int $userId): ?Order;
 }

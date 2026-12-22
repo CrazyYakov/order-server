@@ -10,7 +10,7 @@ use Marketplace\Cart\Core\Application\Actions\AddProductToCartAction;
 use Marketplace\Cart\Core\Application\Exception\CartNotFoundException;
 use Marketplace\Cart\Core\Application\Exception\InsufficientStockException;
 use Marketplace\Cart\Core\Application\Exception\ProductNotFoundException;
-use Marketplace\Cart\Presentation\Response\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use OpenApi\Attributes as OA;
 
 #[OA\Tag(name: 'Cart')]
@@ -18,8 +18,7 @@ class StoreProductCartController
 {
     public function __construct(
         private AddProductToCartAction $action
-    ) {
-    }
+    ) {}
 
     #[OA\Post(
         path: '/api/carts/{id}',
@@ -74,6 +73,10 @@ class StoreProductCartController
     {
         try {
             $user = $request->user();
+
+            if ($user === null) {
+                abort(401);
+            }
 
             $this->action->run($user->id, $id);
         } catch (ProductNotFoundException $e) {

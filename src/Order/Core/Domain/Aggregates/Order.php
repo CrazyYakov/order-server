@@ -15,7 +15,7 @@ class Order
         public ProductList       $productList,
         public OrderStatusEnum   $status,
         public PaymentMethodEnum $paymentMethod,
-        public string            $url,
+        public ?string           $url,
     ) {}
 
     public function getFullPrice(): float

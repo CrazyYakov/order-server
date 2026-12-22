@@ -17,12 +17,13 @@ readonly class JsonResponse implements Responsable
     public function __construct(
         private int $code = Response::HTTP_OK,
         private ?Arrayable $data = null,
+        private ?string $status = null,
     ) {}
 
     public function toResponse($request): HttpFoundationJsonResponse
     {
         return response()->json([
-            'status' => Response::$statusTexts[$this->code] ?? 'Unknown status',
+            'status' => $this->status ?? Response::$statusTexts[$this->code] ?? 'Unknown status',
             'data' => $this->data?->toArray(),
         ], $this->code);
     }

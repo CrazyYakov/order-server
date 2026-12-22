@@ -15,19 +15,19 @@ use Marketplace\Cart\Core\Ports\CartManagerContract;
 
 class CartManger implements CartManagerContract
 {
-    public function storeProductInCart(Cart $cart, Product $product): void
+    public function storeProductInCart(Cart $cart, Product $product, int $count = 1): void
     {
         $cartModel = User::findOrFail($cart->userId)->cart;
 
         $productInCartModel = $this->getProductInCart($cartModel, $product);
 
         if ($productInCartModel !== null) {
-            $this->updateCountProductInCart($productInCartModel, $productInCartModel->count + 1);
+            $this->updateCountProductInCart($productInCartModel, $productInCartModel->count + $count);
 
             return;
         }
 
-        $this->addProductInCart($cartModel, $product);
+        $this->addProductInCart($cartModel, $product, $count);
     }
 
     public function removeProductInCart(Cart $cart, Product $product): void
@@ -61,11 +61,11 @@ class CartManger implements CartManagerContract
         $productInCart->save();
     }
 
-    private function addProductInCart(CartModel $cart, Product $product): void
+    private function addProductInCart(CartModel $cart, Product $product, int $count): void
     {
         $cart->products()->attach($product->id, [
             'price' => $product->price,
-            'count' => 1,
+            'count' => $count,
         ]);
     }
 

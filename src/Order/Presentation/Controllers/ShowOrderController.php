@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Marketplace\Order\Presentation\Controllers;
 
 use Illuminate\Contracts\Support\Responsable;
-use Marketplace\Auth\Presentation\Response\SuccessResponse;
+use Illuminate\Http\Request;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use Marketplace\Order\Core\Ports\OrderRepositoryContract;
 use Marketplace\Order\Presentation\View\OrderView;
 use OpenApi\Attributes as OA;
@@ -85,10 +86,16 @@ readonly class ShowOrderController
             ),
         ],
     )]
-    public function __invoke(int $id): Responsable
+    public function __invoke(Request $request, int $id): Responsable
     {
+        $user = $request->user();
+
+        if ($user === null) {
+            abort(401);
+        }
+
         return new SuccessResponse(
-            new OrderView($this->orderRepository->getById($id))
+            new OrderView($this->orderRepository->getById($id, $user->id))
         );
     }
 }

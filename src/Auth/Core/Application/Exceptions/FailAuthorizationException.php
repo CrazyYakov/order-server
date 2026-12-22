@@ -9,6 +9,6 @@ class FailAuthorizationException extends Exception
 {
     public function __construct(Email $email)
     {
-        return parent::__construct("Fail authorization exception. [$email]");
+        parent::__construct("Fail authorization exception. [$email]");
     }
 }

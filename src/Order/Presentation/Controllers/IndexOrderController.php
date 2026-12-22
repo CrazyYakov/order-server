@@ -10,8 +10,7 @@ use Marketplace\Order\Core\Ports\OrderRepositoryContract;
 use Marketplace\Order\Infrastructure\Services\OrderSorter;
 use Marketplace\Order\Infrastructure\Services\OrderSorterEnum;
 use Marketplace\Order\Presentation\Requests\IndexRequest;
-use Marketplace\Order\Presentation\Resources\OrderResource;
-use Marketplace\Order\Presentation\Response\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use Marketplace\Order\Presentation\View\OrderListView;
 use OpenApi\Attributes as OA;
 
@@ -93,12 +92,19 @@ readonly class IndexOrderController
     )]
     public function __invoke(IndexRequest $request): Responsable
     {
+        $user = $request->user();
+
+        if ($user === null) {
+            abort(401);
+        }
+
         $orders = $this->orderRepository->get(
             $this->filterFactory->create($request->toArray()),
             new OrderSorter(
                 OrderSorterEnum::CREATED_AT,
                 $request->sort_created_at
-            )
+            ),
+            $user->id,
         );
 
         return new SuccessResponse(

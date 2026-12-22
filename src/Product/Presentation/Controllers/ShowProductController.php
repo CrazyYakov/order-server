@@ -6,7 +6,7 @@ namespace Marketplace\Product\Presentation\Controllers;
 
 use Illuminate\Contracts\Support\Responsable;
 use Marketplace\Product\Core\Ports\ProductRepositoryContract;
-use Marketplace\Product\Presentation\Responses\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use Marketplace\Product\Presentation\View\ProductView;
 use OpenApi\Attributes\Get;
 use OpenApi\Attributes\JsonContent;

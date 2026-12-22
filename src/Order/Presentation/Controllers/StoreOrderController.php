@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Marketplace\Order\Core\Application\Actions\CreateOrderAction;
 use Marketplace\Order\Core\Application\Exceptions\EmptyCartException;
 use Marketplace\Order\Core\Application\Exceptions\OrderExistException;
-use Marketplace\Order\Presentation\Response\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use OpenApi\Attributes as OA;
 
 #[OA\Tag(name: 'Order')]

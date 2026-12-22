@@ -6,7 +6,7 @@ namespace Marketplace\Payment\Presentation\Controllers;
 
 use Illuminate\Contracts\Support\Responsable;
 use Marketplace\Payment\Core\Ports\PaymentMethodRepositoryContract;
-use Marketplace\Payment\Presentation\Responses\SuccessResponse;
+use Marketplace\Shared\Presentation\Responses\SuccessResponse;
 use Marketplace\Payment\Presentation\View\PaymentMethodListView;
 use OpenApi\Attributes as OA;
 

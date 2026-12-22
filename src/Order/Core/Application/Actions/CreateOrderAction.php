@@ -12,6 +12,8 @@ use Marketplace\Order\Core\Ports\CartReaderContract;
 use Marketplace\Order\Core\Ports\OrderManagerContract;
 use Marketplace\Order\Core\Ports\OrderRepositoryContract;
 use Marketplace\Shared\Core\Ports\DomainEventDispatcherContract;
+use Marketplace\Shared\Core\Ports\TransactionContract;
+use Throwable;
 
 final readonly class CreateOrderAction
 {
@@ -20,6 +22,7 @@ final readonly class CreateOrderAction
         private OrderRepositoryContract $orderRepository,
         private CartReaderContract $cartReader,
         private DomainEventDispatcherContract $eventDispatcher,
+        private TransactionContract $transaction,
     ) {}
 
     /**
@@ -28,21 +31,31 @@ final readonly class CreateOrderAction
      */
     public function run(int $userId, int $paymentMethodId): int
     {
-        $lastOrder = $this->orderRepository->getLastOrder($userId);
+        try {
+            $this->transaction->begin();
 
-        if ($lastOrder?->status === OrderStatusEnum::ON_PAYMENT) {
-            throw new OrderExistException('Last order is not payed');
+            $lastOrder = $this->orderRepository->getLastOrder($userId);
+
+            if ($lastOrder?->status === OrderStatusEnum::ON_PAYMENT) {
+                throw new OrderExistException('Last order is not payed');
+            }
+
+            $items = $this->cartReader->getItems($userId);
+
+            if (count($items) === 0) {
+                throw new EmptyCartException('Cart is empty');
+            }
+
+            $orderId = $this->orderManager->create($userId, $paymentMethodId, $items);
+
+            $this->orderManager->generateUrl($orderId);
+
+            $this->transaction->commit();
+        } catch (Throwable $e) {
+            $this->transaction->rollback();
+
+            throw $e;
         }
-
-        $items = $this->cartReader->getItems($userId);
-
-        if (count($items) === 0) {
-            throw new EmptyCartException('Cart is empty');
-        }
-
-        $orderId = $this->orderManager->create($userId, $paymentMethodId, $items);
-
-        $this->orderManager->generateUrl($orderId);
 
         $this->eventDispatcher->dispatch(new OrderCreated($orderId, $userId));
 

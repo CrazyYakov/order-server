@@ -9,12 +9,10 @@ use Illuminate\Support\ServiceProvider;
 use Marketplace\Cart\Core\Ports\CartManagerContract;
 use Marketplace\Cart\Core\Ports\CartRepositoryContract;
 use Marketplace\Cart\Core\Ports\ProductRepositoryContract;
-use Marketplace\Cart\Core\Ports\TransactorContract;
 use Marketplace\Cart\Infrastructure\Listeners\ClearCartOnOrderCreated;
 use Marketplace\Cart\Infrastructure\Manager\CartManger;
 use Marketplace\Cart\Infrastructure\Repositories\CartRepository;
 use Marketplace\Cart\Infrastructure\Repositories\ProductRepository;
-use Marketplace\Cart\Infrastructure\Services\Transactor;
 use Marketplace\Order\Core\Domain\Events\OrderCreated;
 
 class ProfileServiceProvider extends ServiceProvider
@@ -39,11 +37,6 @@ class ProfileServiceProvider extends ServiceProvider
         $this->app->bind(
             ProductRepositoryContract::class,
             ProductRepository::class
-        );
-
-        $this->app->bind(
-            TransactorContract::class,
-            Transactor::class,
         );
     }
 }

@@ -6,4 +6,4 @@ use Marketplace\Payment\Presentation\Controllers\IndexPaymentController;
 
 Route::get('/methods', IndexPaymentController::class);
 
-Route::get('/payment/generate/url/{PaymentMethodEnum}', GenerateUrlController::class);
+Route::get('/generate/url/{paymentMethod}', GenerateUrlController::class);

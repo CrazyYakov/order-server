@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('/auth')
+    ->middleware('throttle:500,1')
     ->group(base_path('routes/v1/auth.php'));
 
 Route::prefix('/carts')
