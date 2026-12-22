@@ -17,7 +17,7 @@ class PaymentTest extends TestCase
         ];
 
         $payment = new TokenService(
-            'test-token',
+            'example_key_of_sufficient_length',
             'HS256',
         );
 

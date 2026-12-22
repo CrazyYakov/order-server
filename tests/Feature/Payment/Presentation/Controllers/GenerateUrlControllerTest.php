@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class GenerateUrlControllerTest extends TestCase
 {
-    private const TOKEN_KEY = 'test-token-key';
+    private const TOKEN_KEY = 'example_key_of_sufficient_length';
 
     protected function setUp(): void
     {
